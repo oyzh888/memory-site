@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我们的时光 · Our Memories</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: #0d0d0d;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Georgia', 'STSong', serif;
+      padding: 40px 20px 60px;
+    }
+
+    /* Starfield */
+    .stars {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+    }
+    .stars::before, .stars::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+    }
+    .stars::before {
+      background-image:
+        radial-gradient(1px 1px at 15% 20%, rgba(255,255,255,0.7) 0%, transparent 100%),
+        radial-gradient(1px 1px at 35% 60%, rgba(255,255,255,0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 55% 15%, rgba(255,255,255,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 70% 75%, rgba(255,255,255,0.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 85% 35%, rgba(255,255,255,0.7) 0%, transparent 100%),
+        radial-gradient(1px 1px at 10% 80%, rgba(255,255,255,0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 90% 10%, rgba(255,255,255,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 45% 90%, rgba(255,255,255,0.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 60% 45%, rgba(255,255,255,0.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 25% 55%, rgba(255,255,255,0.5) 0%, transparent 100%);
+    }
+    .stars::after {
+      background-image:
+        radial-gradient(1px 1px at 5% 40%, rgba(200,220,255,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 75% 20%, rgba(200,220,255,0.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 40% 70%, rgba(200,220,255,0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 95% 55%, rgba(200,220,255,0.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 30% 10%, rgba(200,220,255,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 65% 85%, rgba(200,220,255,0.4) 0%, transparent 100%);
+      animation: twinkle 4s ease-in-out infinite alternate;
+    }
+    @keyframes twinkle {
+      from { opacity: 0.6; }
+      to   { opacity: 1; }
+    }
+
+    /* Floating glow */
+    .glow {
+      position: fixed;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+      animation: drift 12s ease-in-out infinite alternate;
+    }
+    .glow-1 { background: rgba(100,130,255,0.08); top: 10%; left: 5%; }
+    .glow-2 { background: rgba(180,100,255,0.06); bottom: 10%; right: 5%; animation-delay: -6s; }
+    @keyframes drift {
+      from { transform: translate(0, 0); }
+      to   { transform: translate(20px, 30px); }
+    }
+
+    /* Card */
+    .card {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 520px;
+      width: 100%;
+    }
+
+    .date-label {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: rgba(180,200,255,0.45);
+      margin-bottom: 36px;
+    }
+
+    /* Photos grid */
+    .photos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .photo-wrap {
+      position: relative;
+    }
+    .photo-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 14px;
+      background: linear-gradient(135deg,
+        rgba(180,200,255,0.25) 0%,
+        rgba(100,140,255,0.12) 40%,
+        rgba(200,180,255,0.18) 100%);
+      z-index: -1;
+      filter: blur(2px);
+    }
+    .photo-wrap img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+      filter: brightness(0.92) contrast(1.05);
+    }
+
+    /* Title */
+    h1 {
+      font-size: 22px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.88);
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .subtitle {
+      font-size: 12px;
+      color: rgba(180,200,255,0.5);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 26px;
+    }
+    .divider {
+      width: 40px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(180,200,255,0.4), transparent);
+      margin: 0 auto 26px;
+    }
+    .quote {
+      font-size: 15px;
+      color: rgba(220,230,255,0.6);
+      line-height: 1.9;
+      font-style: italic;
+      letter-spacing: 0.5px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="stars"></div>
+<div class="glow glow-1"></div>
+<div class="glow glow-2"></div>
+
+<div class="card">
+  <p class="date-label">A Moment in Time</p>
+
+  <div class="photos">
+    <div class="photo-wrap">
+      <img src="photo.jpg" alt="Memory 1" />
+    </div>
+    <div class="photo-wrap">
+      <img src="photo2.jpg" alt="Memory 2" />
+    </div>
+  </div>
+
+  <h1>我们的时光</h1>
+  <p class="subtitle">Our Memories · Forever</p>
+  <div class="divider"></div>
+  <p class="quote">
+    有些人走进你的生命<br/>
+    成为了你最珍贵的风景<br/>
+    <br/>
+    Some people walk into your life<br/>
+    and become the most cherished scenery
+  </p>
+</div>
+
+</body>
+</html>
